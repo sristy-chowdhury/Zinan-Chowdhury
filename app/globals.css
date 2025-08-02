@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Brand Colors - Light Theme */
+    --brand-primary: #F8F5FC;        /* Very light purple */
+    --brand-primary-light: #EDE4F7;  /* Light purple */
+    --brand-primary-lighter: #E0D1F2; /* Lighter purple */
+    --brand-secondary: #8B5FBF;      /* Keep purple accent */
+    --brand-highlight: #A855F7;       /* Vibrant purple */
+    --brand-neutral-light: #F3E8FF;  /* Light purple tint */
+    --brand-neutral-medium: #6B4C8A; /* Medium purple */
+    --brand-text-primary: #1A0826;   /* Dark purple text */
+    --brand-text-secondary: #4A3459; /* Medium purple text */
+    --brand-cta: #D946EF;            /* Bright magenta */
+    --brand-background: #FDFCFE;     /* Almost white with purple tint */
+    --brand-card-bg: #FFFFFF;        /* Pure white for cards */
+
+    /* Legacy color variables for backward compatibility */
+    --primary: #F8F5FC;
+    --primary-light: #EDE4F7;
+    --primary-lighter: #E0D1F2;
+    --secondary: #8B5FBF;
+    --highlight: #A855F7;
+    --neutral-light: #F3E8FF;
+    --neutral-medium: #6B4C8A;
+    --text-primary: #1A0826;
+    --text-secondary: #4A3459;
+    --cta: #D946EF;
+    --background: 270 20% 99%;
+    --card-bg: #FFFFFF;
+
+    /* Shadcn UI Colors - Light Mode */
+    --foreground: 270 50% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 270 50% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 50% 11%;
+    --primary: 270 50% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 20% 96%;
+    --secondary-foreground: 270 50% 11%;
+    --muted: 270 20% 96%;
+    --muted-foreground: 270 10% 40%;
+    --accent: 270 20% 96%;
+    --accent-foreground: 270 50% 11%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 270 20% 90%;
+    --input: 270 20% 90%;
+    --ring: 270 50% 50%;
+    --radius: 0.5rem;
+    --chart-1: 270 50% 50%;
+    --chart-2: 280 60% 60%;
+    --chart-3: 290 50% 70%;
+    --chart-4: 300 40% 75%;
+    --chart-5: 310 30% 80%;
+
+    /* Sidebar Colors - Light */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 270 50% 11%;
+    --sidebar-primary: 270 50% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 270 20% 96%;
+    --sidebar-accent-foreground: 270 50% 11%;
+    --sidebar-border: 270 20% 90%;
+    --sidebar-ring: 270 50% 50%;
+  }
+
+  .dark {
+    /* Brand Colors - Dark Theme (Original) */
+    --brand-primary: #1A0826;
+    --brand-primary-light: #2A1A3A;
+    --brand-primary-lighter: #3A2A4A;
+    --brand-secondary: #8B5FBF;
+    --brand-highlight: #F5C7F7;
+    --brand-neutral-light: #2D1B3D;
+    --brand-neutral-medium: #C4B5D0;
+    --brand-text-primary: #FFFFFF;
+    --brand-text-secondary: #D1C4DD;
+    --brand-cta: #FF6FAE;
+    --brand-background: #0F0419;
+    --brand-card-bg: #1F0E2E;
+
+    /* Legacy dark theme variables */
+    --primary: #1A0826;
+    --primary-light: #2A1A3A;
+    --primary-lighter: #3A2A4A;
+    --secondary: #8B5FBF;
+    --highlight: #F5C7F7;
+    --neutral-light: #2D1B3D;
+    --neutral-medium: #C4B5D0;
+    --text-primary: #FFFFFF;
+    --text-secondary: #D1C4DD;
+    --cta: #FF6FAE;
+    --background: 272 94% 5%;
+    --card-bg: #1F0E2E;
+
+    /* Shadcn UI Colors - Dark Mode */
+    --foreground: 272 5% 95%;
+    --card: 272 50% 10%;
+    --card-foreground: 272 5% 95%;
+    --popover: 272 50% 10%;
+    --popover-foreground: 272 5% 95%;
+    --primary: 272 51% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 305 50% 70%;
+    --secondary-foreground: 272 5% 10%;
+    --muted: 272 20% 15%;
+    --muted-foreground: 272 5% 65%;
+    --accent: 305 50% 70%;
+    --accent-foreground: 272 5% 10%;
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 272 30% 20%;
+    --input: 272 30% 20%;
+    --ring: 272 51% 46%;
+
+    /* Sidebar Colors - Dark */
+    --sidebar-background: 272 50% 8%;
+    --sidebar-foreground: 272 5% 90%;
+    --sidebar-primary: 272 51% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 272 30% 12%;
+    --sidebar-accent-foreground: 272 5% 90%;
+    --sidebar-border: 272 30% 15%;
+    --sidebar-ring: 272 51% 46%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-brand-background text-foreground;
+  }
+}
+
+@layer components {
+  .gradient-bg {
+    background: linear-gradient(135deg, var(--brand-background) 0%, var(--brand-primary) 50%, var(--brand-primary-light) 100%);
+  }
+  
+  .card-glass {
+    @apply backdrop-blur-md border;
+  }
+  
+  .dark .card-glass {
+    background: rgba(26, 8, 38, 0.4);
+    border-color: rgba(139, 95, 191, 0.2);
+  }
+  
+  .light .card-glass {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(139, 95, 191, 0.2);
+  }
+  
+  .card-dark {
+    @apply border;
+  }
+  
+  .dark .card-dark {
+    background: linear-gradient(135deg, var(--brand-card-bg) 0%, var(--brand-primary) 100%);
+    border-color: rgba(139, 95, 191, 0.3);
+  }
+  
+  .light .card-dark {
+    background: linear-gradient(135deg, var(--brand-card-bg) 0%, var(--brand-primary-light) 100%);
+    border-color: rgba(139, 95, 191, 0.2);
+  }
+  
+  .text-gradient {
+    background: linear-gradient(135deg, var(--brand-secondary) 0%, var(--brand-highlight) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header-pill {
+    @apply backdrop-blur-md rounded-full border;
+  }
+  
+  .dark .header-pill {
+    background: rgba(26, 8, 38, 0.8);
+    border-color: rgba(139, 95, 191, 0.3);
+  }
+  
+  .light .header-pill {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(139, 95, 191, 0.2);
+  }
+}
+
+.smooth-scroll {
+  scroll-behavior: smooth;
+}
